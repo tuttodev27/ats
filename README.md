@@ -7,8 +7,8 @@
 <br/>
 
 ![Estado](https://img.shields.io/badge/Estado-En%20Desarrollo-f59e0b?style=for-the-badge)
-![Java](https://img.shields.io/badge/Java-17-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
-![Spring Boot](https://img.shields.io/badge/Spring_Boot-3.x-6DB33F?style=for-the-badge&logo=springboot&logoColor=white)
+![Java](https://img.shields.io/badge/Java-21-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
+![Spring Boot](https://img.shields.io/badge/Spring_Boot-4.x-6DB33F?style=for-the-badge&logo=springboot&logoColor=white)
 ![React](https://img.shields.io/badge/React-18-61DAFB?style=for-the-badge&logo=react&logoColor=black)
 ![Apache Kafka](https://img.shields.io/badge/Apache_Kafka-231F20?style=for-the-badge&logo=apachekafka&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
@@ -96,14 +96,14 @@ El código de cada servicio vive en su propio repositorio (ver tabla de repos).
 
 ## 🛠️ Stack Tecnológico
 
-| Capa | Tecnología |
-|------|-----------|
-| Backend | Java 17, Spring Boot 3, Spring Security, Spring Data JPA |
-| Mensajería | Apache Kafka |
-| Frontend | React 18, React Router, Vite, Axios |
-| Autenticación | JWT (JSON Web Tokens) |
-| Contenedores | Docker, Docker Compose |
-| Base de datos | PostgreSQL |
+| Capa | Tecnología                                               |
+|------|----------------------------------------------------------|
+| Backend | Java 21, Spring Boot 4, Spring Security, Spring Data JPA |
+| Mensajería | Apache Kafka                                             |
+| Frontend | React 18, React Router, Vite, Axios                      |
+| Autenticación | JWT (JSON Web Tokens)                                    |
+| Contenedores | Docker, Docker Compose                                   |
+| Base de datos | PostgreSQL                                               |
 
 ---
 
