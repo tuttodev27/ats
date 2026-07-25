@@ -27,8 +27,8 @@ El código de cada servicio vive en su propio repositorio (ver tabla de repos).
 | Servicio             | Descripción                                                                                | Estado             | Enlace                                                  |
 | -------------------- | ------------------------------------------------------------------------------------------ | ------------------ | ------------------------------------------------------- |
 | 🖥️ **worksync**      | Frontend React — Auth, Admin UI, Recruiter UI                                              | 🟡 En progreso     | [ver repo](https://github.com/tuttodev27/worksync)      |
-| 🔐 **ats-usuarios**  | Microservicio de autenticación, gestión de roles y permisos                                | 🟠 Modelo definido | [ver repo](https://github.com/tuttodev27/ats-usuarios)  |
-| 🎯 **ats-candidate** | Microservicio de gestión de candidatos, historial de postulaciones y almacenamiento de CVs | 🟠 Modelo definido | [ver repo](https://github.com/tuttodev27/ats-candidate) |
+| 🔐 **ats-usuarios**  | Microservicio de autenticación, gestión de roles, permisos, módulos y menús                | 🟢 API completa    | [ver repo](https://github.com/tuttodev27/ats-usuarios)  |
+| 🎯 **ats-candidate** | Microservicio de gestión de candidatos, CVs, parsing PDF, educación, experiencia, idiomas  | 🟢 API completa    | [ver repo](https://github.com/tuttodev27/ats-candidate) |
 | ⚙️ **ats-request**   | Microservicio de solicitudes de clientes y flujo de reclutamiento.                         | 🔴 Pendiente       | [ver repo](https://github.com/tuttodev27/ats-recruiter) |
 
 **Leyenda:** 🟢 Completo · 🟡 En progreso · 🟠 Modelo definido · 🔴 Pendiente
@@ -80,32 +80,55 @@ El código de cada servicio vive en su propio repositorio (ver tabla de repos).
 - [x] Integración con APIs de microservicios
 - [ ] Gestión de requisiciones
 
-### 🔐 ats-user
+### 🔐 ats-usuarios
 
-- [x] Modelo de datos: usuarios, roles, módulos
-- [x] API REST (Spring Boot + Spring Security)
-- [x] Autenticación JWT
+- [x] Arquitectura hexagonal (Puertos y Adaptadores)
+- [x] Modelo de datos: usuarios, roles, permisos, módulos, menús
+- [x] API REST completa (Spring Boot 4.0.2 + Spring Security)
+- [x] Autenticación JWT con refresh tokens
+- [x] CRUD completo: Users, Roles, Permissions, Modules, Menus
+- [x] Paginación y búsqueda con Specifications
+- [x] Cache con Caffeine
+- [x] Migraciones con Flyway (V1__init.sql, V2__audit_columns)
+- [x] Documentación Swagger/OpenAPI
+- [x] Tests unitarios y de integración
 - [ ] Kafka producer/consumer
 
 ### 🎯 ats-candidate
 
-- [x] Modelo de datos: ficha del candidato (datos personales, experiencia, educación)
-- [x] Subida de CV (PDF) y almacenamiento local
+- [x] Arquitectura hexagonal (Puertos y Adaptadores)
+- [x] Modelo de datos: candidatos, educación, experiencia, habilidades (hard/soft), idiomas, certificaciones, disponibilidad
+- [x] API REST completa (Spring Boot 4.0.2 + Spring Security)
+- [x] Autenticación JWT
+- [x] Subida y almacenamiento de CVs (PDF) en disco local
+- [x] Parsing de CVs con Apache PDFBox 3.0.3
 - [x] Extracción automática de datos desde el CV
 - [x] Pre-llenado de ficha por secciones
+- [x] Catálogos: niveles educativos, rangos de experiencia, idiomas, niveles de idioma, países
+- [x] Eureka Client para integración con registry de servicios
+- [x] Migraciones con Flyway
+- [x] Documentación Swagger/OpenAPI
+- [x] Tests unitarios y de integración
 - [ ] Revisión y completado manual por el reclutador
-- [] API REST (Spring Boot)
+- [ ] Kafka producer/consumer
 
 ## 🛠️ Stack Tecnológico
 
-| Capa          | Tecnología                                               |
-| ------------- | -------------------------------------------------------- |
-| Backend       | Java 21, Spring Boot 4, Spring Security, Spring Data JPA |
-| Mensajería    | Apache Kafka                                             |
-| Frontend      | React 18, React Router, Vite, Axios                      |
-| Autenticación | JWT (JSON Web Tokens)                                    |
-| Contenedores  | Docker, Docker Compose                                   |
-| Base de datos | PostgreSQL                                               |
+| Capa              | Tecnología                                                  |
+| ----------------- | ----------------------------------------------------------- |
+| Backend           | Java 21, Spring Boot 4.0.2, Spring Security, Spring Data JPA |
+| Microservicios    | Spring Cloud Netflix Eureka, API Gateway                    |
+| Mensajería        | Apache Kafka                                                |
+| Frontend          | React 18, React Router, Vite, Axios                         |
+| Autenticación     | JWT (JSON Web Tokens) - JJWT 0.12.6                         |
+| Mapeo             | MapStruct 1.6.3                                             |
+| Cache             | Caffeine                                                    |
+| Documentación API | SpringDoc OpenAPI 2.8.13                                    |
+| Migraciones       | Flyway                                                      |
+| PDF               | Apache PDFBox 3.0.3                                         |
+| Contenedores      | Docker, Docker Compose                                      |
+| Base de datos     | PostgreSQL 16                                               |
+| Métricas          | Micrometer + Prometheus                                     |
 
 ---
 
