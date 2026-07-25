@@ -24,12 +24,12 @@ El código de cada servicio vive en su propio repositorio (ver tabla de repos).
 
 ## 🗂️ Repositorios del Proyecto
 
-| Servicio             | Descripción                                                                                | Estado | Enlace |
-|----------------------|--------------------------------------------------------------------------------------------|--------|--------|
-| 🖥️ **worksync**     | Frontend React — Auth, Admin UI, Recruiter UI                                              | 🟡 En progreso | [ver repo](https://github.com/tuttodev27/worksync) |
-| 🔐 **ats-usuarios**  | Microservicio de autenticación, gestión de roles y permisos                                | 🟠 Modelo definido | [ver repo](https://github.com/tuttodev27/ats-usuarios) |
+| Servicio             | Descripción                                                                                | Estado             | Enlace                                                  |
+| -------------------- | ------------------------------------------------------------------------------------------ | ------------------ | ------------------------------------------------------- |
+| 🖥️ **worksync**      | Frontend React — Auth, Admin UI, Recruiter UI                                              | 🟡 En progreso     | [ver repo](https://github.com/tuttodev27/worksync)      |
+| 🔐 **ats-usuarios**  | Microservicio de autenticación, gestión de roles y permisos                                | 🟠 Modelo definido | [ver repo](https://github.com/tuttodev27/ats-usuarios)  |
 | 🎯 **ats-candidate** | Microservicio de gestión de candidatos, historial de postulaciones y almacenamiento de CVs | 🟠 Modelo definido | [ver repo](https://github.com/tuttodev27/ats-candidate) |
-| ⚙️ **ats-request**   | Microservicio de solicitudes de clientes y flujo de reclutamiento.                         | 🔴 Pendiente | [ver repo](https://github.com/tuttodev27/ats-recruiter) |
+| ⚙️ **ats-request**   | Microservicio de solicitudes de clientes y flujo de reclutamiento.                         | 🔴 Pendiente       | [ver repo](https://github.com/tuttodev27/ats-recruiter) |
 
 **Leyenda:** 🟢 Completo · 🟡 En progreso · 🟠 Modelo definido · 🔴 Pendiente
 
@@ -71,38 +71,40 @@ El código de cada servicio vive en su propio repositorio (ver tabla de repos).
 ## ✅ Estado de Avance
 
 ### 🖥️ worksync (Frontend)
+
 - [x] Arquitectura modular: `auth`, `admin-ui`, `recruiter-ui`, `shared`
 - [x] Autenticación con rutas protegidas (`RequireAuth` + React Router)
 - [x] Panel Admin: CRUD de roles y módulos
 - [x] Panel Recruiter: vista de candidatos
 - [x] Formulario multi-step de creación de candidatos (stepper vertical)
-- [ ] Integración con APIs de microservicios
+- [x] Integración con APIs de microservicios
 - [ ] Gestión de requisiciones
 
 ### 🔐 ats-user
+
 - [x] Modelo de datos: usuarios, roles, módulos
 - [x] API REST (Spring Boot + Spring Security)
 - [x] Autenticación JWT
 - [ ] Kafka producer/consumer
 
 ### 🎯 ats-candidate
-- [x] Modelo de datos: ficha del candidato (datos personales, experiencia, educación)
-- [ ] Subida de CV (PDF) y almacenamiento local
-- [ ] Extracción automática de datos desde el CV
-- [ ] Pre-llenado de ficha por secciones
-- [ ] Revisión y completado manual por el reclutador
-- [ ] API REST (Spring Boot)
 
+- [x] Modelo de datos: ficha del candidato (datos personales, experiencia, educación)
+- [x] Subida de CV (PDF) y almacenamiento local
+- [x] Extracción automática de datos desde el CV
+- [x] Pre-llenado de ficha por secciones
+- [ ] Revisión y completado manual por el reclutador
+- [] API REST (Spring Boot)
 
 ## 🛠️ Stack Tecnológico
 
-| Capa | Tecnología                                               |
-|------|----------------------------------------------------------|
-| Backend | Java 21, Spring Boot 4, Spring Security, Spring Data JPA |
-| Mensajería | Apache Kafka                                             |
-| Frontend | React 18, React Router, Vite, Axios                      |
+| Capa          | Tecnología                                               |
+| ------------- | -------------------------------------------------------- |
+| Backend       | Java 21, Spring Boot 4, Spring Security, Spring Data JPA |
+| Mensajería    | Apache Kafka                                             |
+| Frontend      | React 18, React Router, Vite, Axios                      |
 | Autenticación | JWT (JSON Web Tokens)                                    |
-| Contenedores | Docker, Docker Compose                                   |
+| Contenedores  | Docker, Docker Compose                                   |
 | Base de datos | PostgreSQL                                               |
 
 ---
